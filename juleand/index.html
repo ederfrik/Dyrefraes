@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juleand trin for trin</title>
+<meta name="claude:search" content="Dansk tilberedningsplan for juleand til 15-17 personer over to dage. Trin kan krydses af, tidspunkter kan rykkes ved forsinkelse, og mængder følger antal personer. Tegninger viser, hvilke bradepander der er i ovnen hvornår. Dækker and i stegepose, breadstuffing, kastanjer, bread sauce, rødvinssovs og indkøbsliste. Opskrift og madplan til juleaften.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a14);--ink:light-dark(#2a0f1d,#f8e9ee);--soft:light-dark(#fbe9d2,#35152a);--mut:light-dark(#6d4a5a,#cfa9b9);--acc:light-dark(#c0261f,#ff8a75);--line:light-dark(#e3d0d8,#53293e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.08;margin:0}h1{font-size:clamp(34px,7vw,52px)}h2{font-size:clamp(28px,5vw,40px)}h3{font-size:20px;margin:0 0 8px}p{margin:0 0 10px}
+.band{padding:clamp(28px,5vw,56px) max(16px,5vw)}.in{max-width:1100px;margin:auto}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,system-ui,sans-serif;font-weight:700}
+a{color:inherit}:focus-visible{outline:3px solid #f2b544;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:#4a1630;color:#fff}.hero .in{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+#now{background:#f2b544;color:#2a0f1d;border-radius:14px;padding:16px;margin-top:18px}#now b{display:block;font:800 30px/1.1 Gabarito,sans-serif}#now p{margin:6px 0 12px}
+#now button{min-height:46px;padding:0 20px;border:0;border-radius:10px;background:#4a1630;color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer}
+.bt{display:flex;flex-wrap:wrap;gap:8px}#now .l{background:#fff;color:#2a0f1d;padding:0 14px}i{font-style:normal}[hidden]{display:none!important}
+nav{display:flex;gap:18px;overflow-x:auto;background:#c0261f;color:#fff;padding:0 max(16px,5vw)}nav a{flex:none;padding:12px 0;font-weight:700;text-decoration:none}
+</style>
+<header class="hero band"><div class="in"><div><h1>Juleand trin for trin</h1><p style="margin-top:10px">3 ænder, middag 24. december kl. <span id="md"></span>.</p>
+<div id="now"><span id="nl">Næste trin</span><b id="nt"></b><p id="nx"></p><div class="bt"><button id="nb">Færdig, vis næste</button><button class="l" data-late="5">+5 min</button><button class="l" data-late="15">+15 min</button><button class="l" id="nu">Starter nu</button></div></div></div><div id="hov"></div></div></header>
+<nav><a href="#juster">Justér</a><a href="#ovn">Ovnplan</a><a href="#d1">I dag</a><a href="#d2">I morgen</a><a href="#kob">Indkøb</a><a href="#maal">Mængder</a></nav>
+
+<style>
+.ju{background:var(--soft)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-top:1px solid var(--line)}.sp{display:flex;align-items:center;gap:6px;flex:none}
+.sp button,.ub button,.sh button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:#4a1630;color:#fff;font:700 16px Figtree,sans-serif;padding:0 12px;cursor:pointer}button:disabled{opacity:.4}
+.sp output{min-width:38px;text-align:center;font:800 22px Gabarito,sans-serif}input[type=time]{font:800 19px Gabarito,sans-serif;color:var(--acc);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:4px 8px}
+.sh,.ub{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.ck{display:flex;gap:12px;align-items:center;min-height:48px}.ck input{width:26px;height:26px;flex:none;accent-color:#c0261f}
+</style>
+<section class="band ju" id="juster"><div class="in"><h2>Justér planen</h2><div class="two" style="margin-top:14px">
+<div><h3>Tider</h3><div class="row"><label for="mid">Middag i morgen</label><input type="time" id="mid"></div>
+<label class="ck"><input type="checkbox" id="kas" checked><span>Ryk også de næste trin, når jeg ændrer et tidspunkt</span></label>
+<p>Tryk på et klokkeslæt for at ændre det, eller ryk en hel del med knapperne ved delen. Trin, du har krydset af, bliver stående. Middagen flytter sig ikke af forsinkelser i dag eller i formiddagen.</p>
+<div class="ub"><button id="undo">Fortryd</button><button id="nul">Nulstil tider</button></div><div id="kon" aria-live="polite"></div></div>
+<div><h3>Personer</h3><div id="per"></div><p class="warn" id="pn" hidden></p></div></div></div></section>
+<style>
+.pl{margin:18px 0 0}.pl b{display:block}.tr{position:relative;height:44px;background:var(--soft);border-radius:8px;margin:4px 0 12px}
+.tr span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;border-radius:8px;font:700 13px/1.1 Figtree,sans-serif;text-align:center;color:#fff;background:#c0261f}
+.tr .k{background:#7a4a24}.tr .s{background:#f2b544;color:#2a0f1d}.ax{display:flex;justify-content:space-between;color:var(--mut);font-size:14px}
+.two{display:grid;gap:12px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+</style>
+<section class="band" id="ovn"><div class="in"><h2>Hvad er i ovnen hvornår</h2>
+<div class="two" id="op"></div></div></section>
+
+<style>
+.day{background:#c0261f;color:#fff;padding-block:22px}.part{border-bottom:1px solid var(--line)}.part .in{display:grid;gap:22px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.fig{background:var(--soft);border-radius:16px;padding:14px}.fig svg+svg{margin-top:12px}.tm{color:var(--acc);font-weight:700;margin:4px 0 12px}
+.st{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);min-height:48px}.st label{display:block;margin-top:6px;cursor:pointer}.st .c,.kb input{flex:none;width:26px;height:26px;margin:0;accent-color:#c0261f}
+.st b{display:block;font:800 19px/1.3 Gabarito,sans-serif;color:var(--acc)}.st:has(:checked),.kb label:has(:checked){opacity:.5;text-decoration:line-through}
+.warn{background:#f2b544;color:#2a0f1d;border-radius:10px;padding:12px 14px;margin:14px 0 0}
+</style>
+<div class="band day" id="d1"><div class="in"><h2>I dag, 23. december</h2></div></div><div id="p1"></div>
+<div class="band day" id="d2"><div class="in"><h2>I morgen, 24. december</h2></div></div><div id="p2"></div>
+
+<style>.kb label{display:flex;gap:12px;align-items:center;min-height:46px;border-top:1px solid var(--line);cursor:pointer}ul{padding-left:20px;margin:0 0 18px}</style>
+<section class="band" id="kob" style="background:var(--soft)"><div class="in"><h2>Indkøb i dag</h2><p style="margin-top:8px">Kryds også det af, du allerede har.</p><div class="two kb" id="kbl"></div></div></section>
+<section class="band" id="maal"><div class="in"><h2>Mængder pr. ret</h2><div class="two" style="margin-top:18px">
+<div><h3>Breadstuffing</h3><ul><li><i data-q="stuf:1000|50|g|"></i> daggammelt franskbrød i små terninger</li><li><i data-q="stuf:550|50|g|"></i> bacon</li><li><i data-q="stuf:5.5|1||"></i> løg</li><li><i data-q="stuf:225|25|g|"></i> smør</li><li><i data-q="stuf:3|.5|bundter|"></i> persille</li><li><i data-q="stuf:2|.5|spsk.|"></i> hakket rosmarin</li><li><i data-q="stuf:3|.5|spsk.|"></i> hakket timian</li><li><i data-q="stuf:5|1||"></i> æg</li><li><i data-q="stuf:8|.5|dl|"></i> mælk, lidt mere hvis den er tør</li><li>Salt og peber</li></ul></div>
+<div><h3>Kastanjer</h3><ul><li><i data-q="kast:1000|50|g|"></i> kastanjer fra glas</li><li><i data-q="kast:500|50|g|"></i> markchampignon</li><li><i data-q="kast:250|25|g|"></i> tørsaltet bacon</li><li><i data-q="kast:6|1||"></i> skalotteløg</li><li><i data-q="kast:6|1|kviste|"></i> timian</li><li><i data-q="kast:1.5|.5|spsk.|"></i> smør, lidt olivenolie</li><li>Salt og peber</li></ul></div>
+<div><h3>Bread sauce</h3><ul><li><i data-q="bread:10|.5|dl|"></i> mælk</li><li><i data-q="bread:4|1||"></i> små løg med <i data-q="bread:8|1||"></i> nelliker i alt</li><li><i data-q="bread:24|1||"></i> peberkorn og <i data-q="bread:1|.25|tsk.|"></i> muskat</li><li><i data-q="bread:200|10|g|"></i> lys rasp</li><li><i data-q="bread:120|10|g|"></i> smør</li><li><i data-q="bread:4|.5|spsk.|"></i> fløde, salt og peber</li></ul></div>
+<div><h3>Fond og rødvinssovs</h3><ul><li>Skrog, vinger, sky, hals, hjerte og kråse</li><li>3 gulerødder, 2 løg, ¼ knoldselleri, laurbær</li><li><i data-q="sovs:12.5|.5|dl|"></i> færdig fond</li><li><i data-q="sovs:7.5|.5|dl|"></i> rødvin, <i data-q="sovs:2|1||"></i> skalotteløg, timian</li><li><i data-q="sovs:90|5|g|"></i> andefedt eller smør og <i data-q="sovs:100|5|g|"></i> mel</li><li><i data-q="sovs:5|.5|dl|"></i> fløde</li><li>Ribsgelé, evt. kulør</li></ul></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),T=(x,y,t,c='#2a0f1d',s=14,a='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${s}" text-anchor="${a}">${t}</text>`;
+const duck=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-44 0C-52-34-14-50 16-42 40-36 48-16 42 0Z" fill="#c9742b"/><path d="M-36-14C-28-36 0-42 20-36 2-34-20-28-36-14Z" fill="#eba552"/><path d="M8-6C10-26 32-26 34-12L50-20 54-13 38-2Z" fill="#a4551b"/><circle cx="54" cy="-18" r="5" fill="#fbe9d2"/></g>`;
+const bag=(x,y)=>duck(x,y)+`<path d="M${x-54} ${y}C${x-62} ${y-52} ${x-20} ${y-62} ${x+10} ${y-58}S${x+66} ${y-40} ${x+60} ${y}Z" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-width="2"/>`;
+const pan=(y,h,c='#a9adb5')=>`<path d="M42 ${y-h}H278L270 ${y+4}H50Z" fill="${c}"/><path d="M36 ${y-h}H284" stroke="#dfe2e7" stroke-width="4"/>`;
+const bits=(y,cs,n,f)=>Array.from({length:n},(_,i)=>f(58+i*204/(n-1),y-(i%3)*5,cs[i%cs.length],i)).join('');
+const cube=(x,y,c,i)=>`<rect x="${x-8}" y="${y-13}" width="15" height="14" rx="2" fill="${c}" transform="rotate(${i*17%40-20} ${x} ${y})"/>`;
+const nut=(x,y,c)=>`<path d="M${x-9} ${y}C${x-13} ${y-10} ${x-4} ${y-14} ${x} ${y-18} ${x+4} ${y-14} ${x+13} ${y-10} ${x+9} ${y}Z" fill="${c}"/>`;
+const pc=(x,y)=>`<path d="M${x-20} ${y}C${x-24} ${y-18} ${x+4} ${y-24} ${x+20} ${y-6}L${x+18} ${y}Z" fill="#c9742b"/><path d="M${x-14} ${y-8}C${x-8} ${y-17} ${x+4} ${y-17} ${x+12} ${y-9}" stroke="#f0b566" stroke-width="4" fill="none"/>`;
+const I={bag2:[y=>bag(104,y-10)+bag(216,y-10)+pan(y,20),'Dyb pande: and 1 og 2 i pose'],bag1:[y=>bag(156,y-10)+pan(y,20),'Dyb pande: and 3 i pose'],
+stuf:[y=>bits(y-14,['#e9b45f','#d5923a','#4f7d35','#f3cf8d'],19,cube)+pan(y,18),'Dyb pande: breadstuffing'],
+kast:[y=>bits(y-6,['#7a4a24','#e8d3b5','#93592b'],15,nut)+pan(y,9),'Flad pande A: kastanjer'],
+rk:[y=>bits(y-6,['#6b3517','#823f1c'],14,nut)+pan(y,9),'Flad pande A: rå kastanjer'],
+a:[y=>[72,124,176,228].map(x=>pc(x+10,y-7)).join('')+pan(y,9),'Flad pande A: and'],b:[y=>[72,124,176,228].map(x=>pc(x+10,y-7)).join('')+pan(y,9),'Flad pande B: and']};
+const oven=(o)=>{const[t,u,l]=o,on=t!=='Slukket';return`<svg viewBox="0 0 320 300" role="img" aria-label="Ovn ${t}. Øverst: ${u?I[u][1]:'tom'}. Nederst: ${l?I[l][1]:'tom'}"><rect width="320" height="300" rx="16" fill="#e8e4e6"/><rect y="0" width="320" height="52" rx="16" fill="#cdc6ca"/><circle cx="34" cy="27" r="13" fill="#4a1630"/><path d="M34 27V16" stroke="#fff" stroke-width="3"/><circle cx="286" cy="27" r="13" fill="#4a1630"/><path d="M286 27l8-8" stroke="#fff" stroke-width="3"/>${T(160,34,t,'#2a0f1d',19)}<rect x="18" y="62" width="284" height="224" rx="10" fill="${on?'#5b1f12':'#35202a'}"/>${on?`<path d="M34 72H286" stroke="${t.includes('Grill')?'#ffb03a':'#b8451f'}" stroke-width="${t.includes('Grill')?8:4}" stroke-linecap="round"/>`:''}<path d="M22 154H298M22 256H298" stroke="#8d7f86" stroke-width="3"/>${u?I[u][0](148)+T(160,173,I[u][1],'#fff'):T(160,140,'Øverst: tom','#d9b9b0')}${l?I[l][0](250)+T(160,275,I[l][1],'#fff'):T(160,240,'Nederst: tom','#d9b9b0')}</svg>`};
+const sv=(h,l,b)=>`<svg viewBox="0 0 320 ${h}" role="img" aria-label="${l}"><rect width="320" height="${h}" rx="12" fill="#fff"/>${b}</svg>`;
+const pot=(x,y,c,t1,t2='')=>`<path d="M${x-52} ${y-46}H${x+52}V${y-10}Q${x+52} ${y} ${x+42} ${y}H${x-42}Q${x-52} ${y} ${x-52} ${y-10}Z" fill="#4a1630"/><ellipse cx="${x}" cy="${y-46}" rx="52" ry="12" fill="${c}" stroke="#7d4560" stroke-width="4"/><path d="M${x-52} ${y-32}h-14M${x+52} ${y-32}h14" stroke="#4a1630" stroke-width="8" stroke-linecap="round"/>${T(x,y+20,t1)}${T(x,y+37,t2,'#6d4a5a',13)}`;
+const F={
+pose:sv(210,'And i stegepose i dyb bradepande',`<g transform="translate(0 40)">${bag(160,96)}${pan(108,22)}</g><circle cx="172" cy="80" r="5" fill="#c0261f"/><path d="M172 74V34" stroke="#c0261f" stroke-width="2"/>${T(172,26,'Lille hul til damp')}${T(58,84,'Clips')}<path d="M72 90l34 26" stroke="#c0261f" stroke-width="2"/>${T(262,84,'1 spsk. mel')}<path d="M250 90l-30 30" stroke="#c0261f" stroke-width="2"/>${T(160,176,'Brystet opad i den dybe pande')}${T(160,196,'Posen må ikke røre ovnens sider eller top','#c0261f',13)}`),
+snit:sv(250,'Snit til bryst og lår',`<ellipse cx="160" cy="118" rx="70" ry="88" fill="#c9742b"/><path d="M156 44C108 52 108 150 156 172ZM164 44C212 52 212 150 164 172Z" fill="#eba552"/><path d="M100 140C62 140 60 196 92 218L104 212C100 196 122 186 118 160ZM220 140C258 140 260 196 228 218L216 212C220 196 198 186 202 160Z" fill="#a4551b"/><path d="M160 36V182" stroke="#c0261f" stroke-width="3" stroke-dasharray="7 5"/><path d="M96 132C120 140 126 168 116 194M224 132C200 140 194 168 204 194" stroke="#c0261f" stroke-width="3" stroke-dasharray="7 5" fill="none"/>${T(136,112,'Bryst')}${T(186,112,'Bryst')}${T(40,176,'Lår')}${T(280,176,'Lår')}${T(160,240,'Lår af først, så brysterne langs brystbenet','#2a0f1d',13)}`),
+kande:sv(178,'Fedt øverst og sky nederst',`<path d="M50 24H122V140Q122 150 112 150H60Q50 150 50 140Z" fill="#eef1f4" stroke="#8d7f86" stroke-width="3"/><path d="M122 46q30 0 28 34t-28 32" fill="none" stroke="#8d7f86" stroke-width="7"/><rect x="53" y="44" width="66" height="44" fill="#f2b544"/><path d="M53 88H119V138Q119 147 111 147H61Q53 147 53 138Z" fill="#7a3a17"/>${T(166,60,'Fedt: gem på køl',undefined,14,'start')}${T(166,128,'Sky: i fonden',undefined,14,'start')}`),
+fond:sv(120,'Fonden koges ind',pot(86,74,'#b9772f','Kog med skrog','ca. 4 timer')+`<path d="M160 50h16m-6-6 6 6-6 6" stroke="#c0261f" stroke-width="3" fill="none"/>`+pot(248,74,'#7a3a17','Si og kog ind','og køl ned')),
+skaale:sv(236,'Fire skåle klar til i eftermiddag',[[82,58,'#e9b45f','Ristet brød','køkkenbord'],[238,58,'#b5402f','Bacon og løg','køl, til stuffing'],[82,170,'#8a6a50','Svampe, bacon, løg','køl, til kastanjer'],[238,170,'#7a4a24','Kastanjer fra glas','drænet og tørre']].map(a=>`<path d="M${a[0]-50} ${a[1]-20}H${a[0]+50}Q${a[0]+44} ${a[1]+18} ${a[0]} ${a[1]+18}T${a[0]-50} ${a[1]-20}Z" fill="#4a1630"/><ellipse cx="${a[0]}" cy="${a[1]-20}" rx="50" ry="14" fill="${a[2]}"/>${T(a[0],a[1]+35,a[3])}${T(a[0],a[1]+51,a[4],'#6d4a5a',13)}`).join('')),
+sovs:sv(120,'To saucer på komfuret',pot(86,74,'#8a4a1e','Rødvinssovs','holdes varm')+pot(238,74,'#f6e6c4','Bread sauce','si, så rasp i'))};
+const q=k=>`<i data-q="${k}"></i>`;
+const N='Slukket',H='160 °C varmluft',P=[
+[1,'Ænder i stegepose','09.50 til 13.45',['pose',[H,0,'bag2']],[
+['09.50','Ænderne ligger uden pose i koldt vand. Skift vandet hvert 15.-20. minut, og tøm bughulen hver gang. Hals, hjerte og kråse gemmes på køl til fonden.',[N,0,0]],
+['10.15','Mærk efter is langs rygraden og ved lårene. Er den væk, så dup and 1 og 2 meget tørre, og gnid dem med salt og peber ude og inde. And 3 på køl, når den er tøet.',[N,0,0]],
+['10.35','Varm fyldet igennem, fyld ænderne løst, og luk dem. 1 spsk. mel i hver pose, ryst, and i med brystet opad, clips på og et lille hul i toppen.',[H,0,0]],
+['10.45','Begge poser i den dybe bradepande, nederst i ovnen.',[H,0,'bag2']],
+['11.00','Køb ind, hvis nogen kan holde øje med ovnen.',[H,0,'bag2']],
+['13.00','Klip poserne op i toppen. Pas på den varme damp og fedtet.',[H,0,'bag2']],
+['13.30','Mål: ca. 85 °C inderst i låret og mindst 75 °C i fyldet. Ellers 15 min. mere. Ud, og hvil 30 min.',[H,0,'bag2']]],
+'Fyld først, når al is er væk. Tager det længere tid, så ryk resten af dagen tilsvarende.'],
+[1,'And 3 ind, partér og sæt fond over','13.45 til 15.10',['snit','kande'],[
+['13.45','Hæld væden fra poserne i en høj kande. Varm resten af fyldet, fyld and 3, læg den i pose, og sæt den ind i den dybe pande.',[H,0,'bag1']],
+['14.05','Tag fyldet ud af and 1 og 2. Skær lår og bryster fra i hele stykker.',[H,0,'bag1']],
+['14.20','Køl kød og fyld hurtigt i ét lag på risten eller fade. På køl, når dampen er væk, og dæk til.',[H,0,'bag1']],
+['14.45','Brun skrog, vinger, hals, hjerte, kråse og urter i en stor gryde. Hæld skyen og vand på, så det lige dækker. Lad det småkoge.',[H,0,'bag1']]],0],
+[1,'Gør fond og brød færdigt','15.10 til 19.30',['fond'],[
+['15.10',`Skær ${q('stuf:1000|50|g')} franskbrød i små terninger. Lad dem stå under et viskestykke natten over.`,[H,0,'bag1']],
+['16.00','Klip posen med and 3 op i toppen.',[H,0,'bag1']],
+['16.30','Mål and 3 på samme måde: 85 °C i låret, 75 °C i fyldet. Ud, og hvil 30 min.',[H,0,'bag1']],
+['17.00','Partér and 3, køl den ned, og læg skroget i fonden.',[N,0,0]],
+['19.00',`Si fonden, skum fedtet af, og kog den ind til ${q('sovs:12.5|.5|dl')}.`,[N,0,0]],
+['19.30','Køl fonden hurtigt i koldt vandbad, og sæt den på køl.',[N,0,0]]],0],
+[2,'Forbered i ro og mag','10.00 til 12.30',['skaale'],[
+['10.00',`Stuffing: Rist ${q('stuf:550|50|g')} bacon sprødt, og knus det. Klar løgene i fedtet. Saml i en skål på køl.`,[N,0,0]],
+['10.30','Brun smørret, og rist brødet gyldent i flere hold. Lad det køle af.',[N,0,0]],
+['11.15',`Kastanjeretten: Steg ${q('kast:250|25|g')} bacon i tern sprødt. Brun svampe i olie, og tilsæt skalotteløg i både, til de er møre. Køl ned.`,[N,0,0]],
+['11.45',`Rødvin til sovsen: Svits ${q('sovs:2|1|')} hakkede skalotteløg i lidt andefedt. Hæld ${q('sovs:7.5|.5|dl')} rødvin på med timian og laurbær, og kog ind til ca. ${q('sovs:2.5|.5|dl')}. Si, og stil på køl.`,[N,0,0]],
+['12.15','Hæld væden fra kastanjerne, og dup dem tørre. De er allerede kogt og pillet.',[N,0,0]]],0],
+[2,'Bag breadstuffing og kastanjer','16.00 til 17.25',[['180 °C varmluft','kast','stuf']],[
+['16.00',`Rødvinssovs: Smelt ${q('sovs:90|5|g')} fedt, rør ${q('sovs:100|5|g')} mel i, og pisk ${q('sovs:12.5|.5|dl')} fond i lidt ad gangen. Tilsæt den indkogte rødvin og ${q('sovs:5|.5|dl')} fløde. Kog 10 min., smag til med gelé og salt, og hold den varm.`,[N,0,0]],
+['16.25',`Bland brød, bacon, løg, krydderurter og persillen. Pisk ${q('stuf:5|1|')} æg og ${q('stuf:8|.5|dl')} mælk, og vend det i uden at ælte. Kom det i den smurte dybe pande.`,['180 °C varmluft',0,0]],
+['16.40','Vend forsigtigt kastanjer med svampe, bacon, løg, timian, smør og lidt olie på flad pande A.',['180 °C varmluft',0,0]],
+['16.45','Stuffing nederst under folie, kastanjer øverst.',['180 °C varmluft','kast','stuf']],
+['17.05','Folien af stuffingen. Er den tør, så dryp 1-2 dl varm andefond over. Flyt pande A, hvis den skygger.',['180 °C varmluft','kast','stuf']],
+['17.10','Kastanjerne ud og over i en gryde med låg. Tør pande A af. Tag andestykkerne ud af køleskabet.',['180 °C varmluft',0,'stuf']],
+['17.25','Stuffing ud, når midten er 75 °C. Dæk den tæt med folie. Skru op til 200 °C.',['200 °C varmluft',0,0]]],0],
+[2,'Sprød and, bread sauce og servering','17.25 til 18.30',[['200 °C varmluft','a','b'],['Grill','a','b'],'sovs'],[
+['17.25','Kog mælk, løg med nelliker, peberkorn og muskat op. Lad det trække ved lav varme.',['200 °C varmluft',0,0]],
+['17.35','Dup skindet tørt. Fordel stykkerne på pande A og B med skindet opad og ½ cm varm fond i bunden.',['200 °C varmluft',0,0]],
+['17.40','Begge pander i ovnen.',['200 °C varmluft','a','b']],
+['17.45','Si mælken. Rør rasp i, og kog 10-15 min. under omrøring. Pisk smør og fløde i, og smag til.',['200 °C varmluft','a','b']],
+['17.55','Byt plads på panderne.',['200 °C varmluft','b','a']],
+['18.05','Mål anden: 75 °C inderst. Varm æble-sveskefyldet til 75 °C i mikroovnen og kastanjerne på komfuret.',['200 °C varmluft','b','a']],
+['18.10','Grill den øverste pande 2-5 min. Bliv ved ovnen. Byt, og grill den anden.',['Grill','b','a']],
+['18.20','Skær brysterne i skiver. Smag kastanjerne til. Anret.',[N,0,0]],
+['18.30','Servér. Glædelig jul!',[N,0,0]]],
+'Stegepose må aldrig under grillen. Alt er ude af poserne, før anden skal i ovnen i morgen.']];
+let S={};try{S=JSON.parse(localStorage.getItem('juleand')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('juleand',JSON.stringify(S))}catch(e){}};const all=[];
+P.forEach((p,i)=>{$('p'+p[0]).insertAdjacentHTML('beforeend',`<section class="band part"><div class="in"><div class="fig">${p[3].map(f=>Array.isArray(f)?oven(f):F[f]).join('')}</div><div><h2>${p[1]}</h2><p class="tm" id="r${i}"></p><div class="sh"><button data-part="${i}" data-d="-15">15 min før</button><button data-part="${i}" data-d="15">15 min senere</button></div>${p[4].map((s,j)=>{const id=`s${i}-${j}`;all.push([id,s,p[0]]);return`<div class="st"><input type="checkbox" class="c" id="${id}" aria-label="Færdig"><div><input type="time" id="t${id}" data-t="${id}" aria-label="Tidspunkt"><label for="${id}">${s[1]}</label></div></div>`}).join('')}${p[5]?`<p class="warn">${p[5]}</p>`:''}</div></div></section>`)});
+const K=[['Grønt',[q('stuf:5.5|1||u')+' løg til stuffing',q('bread:4|1||u')+' små løg til bread sauce','2 løg, 3 gulerødder, ¼ knoldselleri til fond',q('kast:6,sovs:2|1||u')+' skalotteløg',q('kast:500|50|g|u')+' markchampignon',q('stuf:3|1||u')+' store bundter persille','1 ekstra bundt timian','Rosmarin']],['Køl og brød',[q('stuf:550|50|g|u')+' bacon til stuffing',q('kast:250|25|g|u')+' tørsaltet bacon',q('stuf:225,kast:20,bread:120,sovs:90|50|g|u')+' smør',q('stuf:10,bread:10|1|dl|u')+' mælk',q('sovs:5,bread:.6|.5|dl|u')+' fløde',q('stuf:5|1||u')+' æg',q('stuf:1000|50|g|u')+' franskbrød']],['Tørvarer',[q('sovs:7.5|.5|dl|u')+' tør rødvin (1 flaske er 7½ dl)',q('bread:200|10|g|u')+' lys rasp','Hvedemel','Hele nelliker','Muskat','Peberkorn','Laurbær','Ribsgelé','Eddike','Olivenolie']],['Udstyr',['3 store stegeposer, mindst 180 °C','Stegetermometer','Alufolie']]];
+$('kbl').innerHTML=K.map((g,i)=>`<div><h3 style="margin-top:14px">${g[0]}</h3>${g[1].map((t,j)=>`<label><input type="checkbox" class="c" id="k${i}-${j}"><span>${t}</span></label>`).join('')}</div>`).join('');
+const KEY='juleand-just',D=[['stuf','Breadstuffing'],['kast','Kastanjer'],['bread','Bread sauce'],['sovs','Rødvinssovs']];
+const base={};all.forEach(a=>{const[h,m]=a[1][0].split('.');base[a[0]]=h*60+ +m});
+let J={o:{},n:{stuf:16,kast:16,bread:16,sovs:16},kas:true},U=[];try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');J={...J,...x,n:{...J.n,...x.n}}}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(J))}catch(e){}};
+const M=id=>base[id]+(J.o[id]||0),hm=(m,c)=>{m=((m%1440)+1440)%1440;return String(m/60|0).padStart(2,'0')+c+String(m%60).padStart(2,'0')},K2=id=>hm(M(id),'.');
+const grp=id=>{const p=+id[1];return p<3?0:p===3?1:2},snap=()=>{const j=JSON.stringify(J.o);if(U[U.length-1]!==j)U.push(j)};
+const add=(id,d)=>J.o[id]=(J.o[id]||0)+d;
+const from=(id,d,only)=>{const i=all.findIndex(a=>a[0]===id);all.forEach((a,k)=>{if(k===i||(k>i&&!only&&grp(a[0])===grp(id)&&!S[a[0]]))add(a[0],d)})};
+const fr=v=>{const w=Math.floor(v+1e-9),f=v-w,t={0:'',.25:'¼',.5:'½',.75:'¾'}[Math.round(f*4)/4%1]??'';return(w||!t?w:'')+t};
+const amt=k=>{const[ps,st,u,up]=k.split('|');let v=ps.split(',').reduce((a,p)=>{const[d,b]=p.split(':');return a+b*J.n[d]/16},0);v=Math.max(+st,(up?Math.ceil(v/st-1e-6):Math.round(v/st))*st);
+if(u==='g')return v>=1000?String(+(v/1000).toFixed(2)).replace('.',',')+' kg':v+' g';if(u==='bundter'&&v<=1)return fr(v)+' bundt';return fr(v)+(u?' '+u:'')};
+const bar=(id1,id2,a,b,t,c='')=>`<span class="${c}" style="left:${(M(id1)-a)/(b-a)*100}%;width:${Math.max(0,M(id2)-M(id1))/(b-a)*100}%" title="${K2(id1)}-${K2(id2)}">${t}</span>`;
+const ax=(a,b)=>`<div class="ax"><span>${hm(a,'.')}</span><span>${hm(Math.round((a+b)/2),'.')}</span><span>${hm(b,'.')}</span></div>`;
+const plan=()=>{const a=Math.min(M('s0-3'),M('s1-0')),b=Math.max(M('s0-6'),M('s2-2'),a+1),c=Math.min(M('s4-3'),M('s5-2')),d=Math.max(M('s4-5'),M('s4-6'),M('s5-7'),c+1);
+$('op').innerHTML=`<div class="pl"><h3>I dag, 160 °C varmluft</h3>${ax(a,b)}<b>Dyb bradepande</b><div class="tr">${bar('s0-3','s0-6',a,b,'And 1 og 2')}${bar('s1-0','s2-2',a,b,'And 3')}</div><p>Kun den dybe pande bruges i dag, for poserne afgiver meget fedt. Risten er god til at køle de parterede stykker på.</p></div>
+<div class="pl"><h3>I morgen, 180 °C, så 200 °C, så grill</h3>${ax(c,d)}<b>Dyb bradepande</b><div class="tr">${bar('s4-3','s4-6',c,d,'Stuffing','s')}</div><b>Flad pande A</b><div class="tr">${bar('s4-3','s4-5',c,d,'Kastanjer','k')}${bar('s5-2','s5-7',c,d,'And')}</div><b>Flad pande B</b><div class="tr">${bar('s5-2','s5-7',c,d,'And')}</div><p>Kun to pander er inde ad gangen. Pande A tørres af mellem kastanjer og and. Risten skal ikke i ovnen.</p></div>`};
+const check=()=>{const w=[];if(M('s1-0')<M('s0-6'))w.push('And 3 skal ind, før and 1 og 2 er ude. Der er kun plads til to ænder.');
+if(M('s0-6')-M('s0-3')<150||M('s2-2')-M('s1-0')<150)w.push('Der er under 2½ time til en and i ovnen. Den skal nå 85 °C i låret.');
+if(M('s5-2')<Math.max(M('s4-6'),M('s4-5')))w.push('Anden skal ind, før stuffing og kastanjer er ude. Ovnen kan ikke rumme det hele.');
+if(M('s4-6')-M('s4-3')<35)w.push('Stuffingen får under 35 min. Midten skal nå 75 °C.');
+if(M('s5-6')-M('s5-2')<25)w.push('Anden får under 25 min. i ovnen før grillen. Den skal være 75 °C inderst.');
+if(M('s3-4')>M('s4-0'))w.push('Formiddagens forberedelse overlapper eftermiddagen.');
+if(M('s2-5')>1350)w.push('Fonden bliver sen. Du kan si og køle den i aften og koge den ind i morgen formiddag.');
+$('kon').innerHTML=w.map(x=>`<p class="warn">${x}</p>`).join('')};
+let cur;const show=()=>{cur=all.find(a=>!S[a[0]]);document.querySelectorAll('#now button').forEach(b=>b.hidden=!cur);$('nl').textContent=cur?'Næste trin '+(cur[2]===1?'i dag, 23. december':'den 24. december'):'Alle trin er klaret';$('nt').textContent=cur?'Kl. '+K2(cur[0]):'Velbekomme';$('nx').innerHTML=cur?cur[1][1]:'';$('hov').innerHTML=oven(cur?cur[1][2]:[N,0,0]);
+all.forEach(a=>{const e=$('t'+a[0]),v=hm(M(a[0]),':');if(e.value!==v)e.value=v});const m=hm(M('s5-8'),':');if($('mid').value!==m)$('mid').value=m;$('md').textContent=K2('s5-8');
+P.forEach((p,i)=>$('r'+i).textContent=K2(`s${i}-0`)+' til '+K2(`s${i}-${p[4].length-1}`));
+D.forEach(d=>$('o-'+d[0]).value=J.n[d[0]]);const ns=Object.values(J.n),mx=Math.max(...ns);$('o-all').value=ns.every(n=>n===mx)?mx:'-';
+const pn=[];if(mx>17)pn.push('3 ænder rækker til ca. 17.');if(J.n.stuf>20)pn.push('Så meget stuffing kan ikke være i den dybe pande.');$('pn').hidden=!pn.length;$('pn').textContent=pn.join(' ');
+document.querySelectorAll('[data-q]').forEach(e=>e.textContent=amt(e.dataset.q));$('undo').disabled=!U.length;plan();check();keep()};
+$('per').innerHTML=[['all','Alle retter'],...D].map(d=>`<div class="row"><span>${d[0]==='all'?`<b>${d[1]}</b>`:d[1]}</span><span class="sp"><button data-n="${d[0]}" data-d="-1" aria-label="Færre, ${d[1]}">−</button><output id="o-${d[0]}"></output><button data-n="${d[0]}" data-d="1" aria-label="Flere, ${d[1]}">+</button></span></div>`).join('');
+document.querySelectorAll('input.c').forEach(e=>{e.checked=!!S[e.id];e.addEventListener('change',()=>{S[e.id]=e.checked;save();show()})});
+$('kas').checked=J.kas;$('kas').addEventListener('change',e=>{J.kas=e.target.checked;keep()});
+const val=e=>{const[h,m]=e.value.split(':');return e.value?h*60+ +m:null};
+document.querySelectorAll('[data-t]').forEach(e=>{e.addEventListener('focus',snap);e.addEventListener('change',()=>{const v=val(e),id=e.dataset.t;if(v!==null){from(id,v-M(id),!J.kas);show()}})});
+$('mid').addEventListener('focus',snap);$('mid').addEventListener('change',()=>{const v=val($('mid'));if(v===null)return;const d=v-M('s5-8');all.forEach(a=>{if(grp(a[0])===2)add(a[0],d)});show()});
+$('undo').addEventListener('click',()=>{const n=JSON.stringify(J.o);let x;while(U.length&&(x=U.pop())===n);if(x)J.o=JSON.parse(x);show()});
+$('nul').addEventListener('click',()=>{snap();J.o={};show()});
+$('nb').addEventListener('click',()=>{if(cur)$(cur[0]).click()});
+$('nu').addEventListener('click',()=>{if(!cur)return;const d=new Date();snap();from(cur[0],d.getHours()*60+d.getMinutes()-M(cur[0]));show()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+if(x.late&&cur){snap();from(cur[0],+x.late);show()}
+if(x.part){snap();const i=+x.part,f=all.find(a=>a[0].startsWith(`s${i}-`)&&!S[a[0]]);if(f){if(J.kas)from(f[0],+x.d);else all.forEach(a=>{if(a[0].startsWith(`s${i}-`)&&!S[a[0]])add(a[0],+x.d)})}show()}
+if(x.n){(x.n==='all'?Object.keys(J.n):[x.n]).forEach(k=>J.n[k]=Math.min(40,Math.max(2,J.n[k]+ +x.d)));show()}});
+show();
+}</script></body></html>
